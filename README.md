@@ -1,0 +1,58 @@
+# Sistema de Punto de Venta (POS)
+
+Proyecto de aprendizaje en el que desarrollo la API de un sistema de punto de venta: productos, clientes, proveedores, compras y ventas.
+
+Sigo un curso en video hecho originalmente con .NET 6 y Visual Studio, y lo adapto a herramientas actuales: .NET 11, Visual Studio Code y SQL Server 2025 en Docker.
+
+## Tecnologías
+
+- .NET 11 y ASP.NET Core Web API
+- Entity Framework Core 11
+- SQL Server 2025 en Docker
+- Visual Studio Code y SQL Server Management Studio
+- Git y GitHub
+
+## Arquitectura
+
+| Proyecto | Responsabilidad |
+|---|---|
+| `POS.Api` | Recibe las peticiones y devuelve las respuestas |
+| `POS.Application` | Reglas del negocio y validaciones |
+| `POS.Domain` | Entidades del sistema |
+| `POS.Infrastructure` | Acceso a la base de datos |
+| `POS.Utilities` | Recursos compartidos |
+| `POS.Test` | Pruebas |
+
+## Avance del curso
+
+### Video 1: Base de datos y arquitectura
+
+Creé la base de datos `POS`, con 20 tablas y 24 relaciones, y organicé la solución en 6 proyectos, cada uno con una responsabilidad. Además, llevé la base de datos a un contenedor de Docker.
+
+### Video 2: Paquetes y scaffolding
+
+Instalé los paquetes de cada capa y configuré las referencias entre los proyectos. Después generé las 20 entidades a partir de la base de datos con Entity Framework Core.
+
+### Video 3: Organización del contexto y conexión
+
+Separé la configuración de cada entidad en su propio archivo y conecté la API con SQL Server. La cadena de conexión se guarda con User Secrets, por lo que no hay contraseñas en el repositorio.
+
+## Cómo ejecutarlo
+
+Requisitos: SDK de .NET 11 y una base de datos SQL Server llamada `POS` con las tablas del curso. El script de la base de datos no está incluido.
+
+1. Guardar la cadena de conexión:
+
+   ```
+   dotnet user-secrets set "ConnectionStrings:POSConnection" "<cadena de conexión>" --project src/POS.Api
+   ```
+
+2. Iniciar la API:
+
+   ```
+   dotnet run --project src/POS.Api
+   ```
+
+## Estado
+
+En desarrollo. Videos 1, 2 y 3 terminados.
