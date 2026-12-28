@@ -60,3 +60,7 @@ En desarrollo. Videos 1, 2 y 3 terminados.
 ### Video 4: Patrón repositorio y unidad de trabajo
 
 Creé una clase para pedir los datos por páginas, con un máximo de 50 registros, y un repositorio genérico que los ordena y pagina. A partir de él hice el repositorio de categorías y una unidad de trabajo que reúne los repositorios y guarda los cambios en una sola operación.
+
+### Video 5: Filtros y contrato del repositorio de categorías
+
+Registré la unidad de trabajo en la inyección de dependencias y creé las clases base para recibir filtros y devolver respuestas paginadas. También definí las seis operaciones del repositorio de categorías: listar, listar para selección, buscar por identificador, registrar, editar y eliminar. Su implementación queda pendiente.

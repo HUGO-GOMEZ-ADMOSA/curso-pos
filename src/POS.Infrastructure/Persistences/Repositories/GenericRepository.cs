@@ -1,5 +1,5 @@
 using System.Linq.Dynamic.Core;
-using POS.Infrastructure.Commons.Bases;
+using POS.Infrastructure.Commons.Bases.Request;
 using POS.Infrastructure.Helpers;
 using POS.Infrastructure.Persistences.Interfaces;
 
