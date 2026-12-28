@@ -70,7 +70,9 @@ Registré la unidad de trabajo en la inyección de dependencias y creé las clas
 Programé las seis operaciones de categorías: registrar, buscar por identificador, listar para selección, editar, eliminar y listar con filtros, orden y paginación. La eliminación es lógica: el registro se marca con usuario y fecha, y se conserva en la base de datos. Comprobé el registro, el listado, la búsqueda por nombre y la eliminación contra SQL Server.
 
 
+### Video 7: DTOs y validación
 
+Creé las clases que definen qué datos recibe y qué datos devuelve la API para las categorías, sin exponer la información interna. También agregué la validación con FluentValidation: el nombre es obligatorio y admite hasta 100 caracteres.
 
 
 
