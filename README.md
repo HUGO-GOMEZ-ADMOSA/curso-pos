@@ -74,7 +74,9 @@ Programé las seis operaciones de categorías: registrar, buscar por identificad
 
 Creé las clases que definen qué datos recibe y qué datos devuelve la API para las categorías, sin exponer la información interna. También agregué la validación con FluentValidation: el nombre es obligatorio y admite hasta 100 caracteres.
 
+### Video 8: Respuesta común y contrato de la capa de aplicación
 
+Centralicé los mensajes del sistema en una sola clase y creé una respuesta común que indica si la operación tuvo éxito, los datos, el mensaje y los errores de validación. También definí las seis operaciones de categorías en la capa de aplicación y su clase de servicio, cuya implementación queda pendiente.
 
 
 
