@@ -64,3 +64,52 @@ Creé una clase para pedir los datos por páginas, con un máximo de 50 registro
 ### Video 5: Filtros y contrato del repositorio de categorías
 
 Registré la unidad de trabajo en la inyección de dependencias y creé las clases base para recibir filtros y devolver respuestas paginadas. También definí las seis operaciones del repositorio de categorías: listar, listar para selección, buscar por identificador, registrar, editar y eliminar. Su implementación queda pendiente.
+
+### Video 6: Operaciones del repositorio de categorías
+
+Programé las seis operaciones de categorías: registrar, buscar por identificador, listar para selección, editar, eliminar y listar con filtros, orden y paginación. La eliminación es lógica: el registro se marca con usuario y fecha, y se conserva en la base de datos. Comprobé el registro, el listado, la búsqueda por nombre y la eliminación contra SQL Server.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
