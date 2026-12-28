@@ -78,7 +78,23 @@ Creé las clases que definen qué datos recibe y qué datos devuelve la API para
 
 Centralicé los mensajes del sistema en una sola clase y creé una respuesta común que indica si la operación tuvo éxito, los datos, el mensaje y los errores de validación. También definí las seis operaciones de categorías en la capa de aplicación y su clase de servicio, cuya implementación queda pendiente.
 
+### Video 9: Módulo de categorías funcionando
 
+Completé el primer módulo del sistema, de principio a fin. Ahora se pueden registrar, consultar, editar y eliminar categorías desde la API.
+
+Qué hice:
+
+- **Servicio de categorías:** valida los datos, llama al repositorio y devuelve siempre el mismo formato de respuesta.
+- **AutoMapper:** convierte los datos entre las entidades y los DTOs, para no exponer la información interna.
+- **Controlador:** publica las seis operaciones de categorías en la API.
+- **Swagger:** permite ver y probar la API desde el navegador.
+
+Mejoras respecto al curso:
+
+- Al editar también se validan los datos y se comprueba que la categoría exista.
+- Las categorías eliminadas ya no se pueden consultar ni editar.
+
+Comprobé en Swagger el registro, la validación, los listados, la consulta y la edición, además del aviso al intentar eliminar una categoría que ya no existe.
 
 
 

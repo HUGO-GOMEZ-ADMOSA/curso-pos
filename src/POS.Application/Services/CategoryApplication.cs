@@ -1,3 +1,5 @@
+using POS.Domain.Entities;
+using POS.Utilities.Static;
 using AutoMapper;
 using POS.Application.Commons.Bases;
 using POS.Application.Dtos.Request;
@@ -23,33 +25,158 @@ public class CategoryApplication : ICategoryApplication
         _validationRules = validationRules;
     }
 
-    public Task<BaseResponse<BaseEntityResponse<CategoryResponseDto>>> ListCategories(BaseFiltersRequest filters)
+        public async Task<BaseResponse<BaseEntityResponse<CategoryResponseDto>>> ListCategories(BaseFiltersRequest filters)
     {
-        throw new NotImplementedException();
+        var response = new BaseResponse<BaseEntityResponse<CategoryResponseDto>>();
+        var categories = await _unitOfWork.Category.ListCategories(filters);
+
+        if (categories is not null)
+        {
+            response.IsSuccess = true;
+            response.Data = _mapper.Map<BaseEntityResponse<CategoryResponseDto>>(categories);
+            response.Message = ReplyMessage.MESSAGE_QUERY;
+        }
+        else
+        {
+            response.IsSuccess = false;
+            response.Message = ReplyMessage.MESSAGE_QUERY_EMPTY;
+        }
+
+        return response;
     }
 
-    public Task<BaseResponse<IEnumerable<CategorySelectResponseDto>>> ListSelectCategories()
+        public async Task<BaseResponse<IEnumerable<CategorySelectResponseDto>>> ListSelectCategories()
     {
-        throw new NotImplementedException();
+        var response = new BaseResponse<IEnumerable<CategorySelectResponseDto>>();
+        var categories = await _unitOfWork.Category.ListSelectCategories();
+
+        if (categories is not null)
+        {
+            response.IsSuccess = true;
+            response.Data = _mapper.Map<IEnumerable<CategorySelectResponseDto>>(categories);
+            response.Message = ReplyMessage.MESSAGE_QUERY;
+        }
+        else
+        {
+            response.IsSuccess = false;
+            response.Message = ReplyMessage.MESSAGE_QUERY_EMPTY;
+        }
+
+        return response;
     }
 
-    public Task<BaseResponse<CategoryResponseDto>> CategoryById(int categoryId)
+        public async Task<BaseResponse<CategoryResponseDto>> CategoryById(int categoryId)
     {
-        throw new NotImplementedException();
+        var response = new BaseResponse<CategoryResponseDto>();
+        var category = await _unitOfWork.Category.CategoryById(categoryId);
+
+        if (category is not null)
+        {
+            response.IsSuccess = true;
+            response.Data = _mapper.Map<CategoryResponseDto>(category);
+            response.Message = ReplyMessage.MESSAGE_QUERY;
+        }
+        else
+        {
+            response.IsSuccess = false;
+            response.Message = ReplyMessage.MESSAGE_QUERY_EMPTY;
+        }
+
+        return response;
     }
 
-    public Task<BaseResponse<bool>> RegisterCategory(CategoryRequestDto requestDto)
+        public async Task<BaseResponse<bool>> RegisterCategory(CategoryRequestDto requestDto)
     {
-        throw new NotImplementedException();
+        var response = new BaseResponse<bool>();
+
+        // 1. Revisar
+        var validationResult = await _validationRules.ValidateAsync(requestDto);
+
+        if (!validationResult.IsValid)
+        {
+            response.IsSuccess = false;
+            response.Message = ReplyMessage.MESSAGE_VALIDATE;
+            response.Errors = validationResult.Errors;
+            return response;
+        }
+
+        // 2. Guardar
+        var category = _mapper.Map<Category>(requestDto);
+        response.Data = await _unitOfWork.Category.RegisterCategory(category);
+
+        // 3. Responder
+        if (response.Data)
+        {
+            response.IsSuccess = true;
+            response.Message = ReplyMessage.MESSAGE_SAVE;
+        }
+        else
+        {
+            response.IsSuccess = false;
+            response.Message = ReplyMessage.MESSAGE_FAILED;
+        }
+
+        return response;
     }
 
-    public Task<BaseResponse<bool>> EditCategory(int categoryId, CategoryRequestDto requestDto)
+        public async Task<BaseResponse<bool>> EditCategory(int categoryId, CategoryRequestDto requestDto)
     {
-        throw new NotImplementedException();
+        var response = new BaseResponse<bool>();
+
+        // 1. Revisar
+        var validationResult = await _validationRules.ValidateAsync(requestDto);
+
+        if (!validationResult.IsValid)
+        {
+            response.IsSuccess = false;
+            response.Message = ReplyMessage.MESSAGE_VALIDATE;
+            response.Errors = validationResult.Errors;
+            return response;
+        }
+
+        // 2. Existe?
+        var categoryEdit = await CategoryById(categoryId);
+
+        if (categoryEdit.Data is null)
+        {
+            response.IsSuccess = false;
+            response.Message = ReplyMessage.MESSAGE_QUERY_EMPTY;
+            return response;
+        }
+
+        // 3. Guardar los cambios
+        var category = _mapper.Map<Category>(requestDto);
+        category.CategoryId = categoryId;
+        response.Data = await _unitOfWork.Category.EditCategory(category);
+
+        // 4. Responder
+        response.IsSuccess = response.Data;
+        response.Message = response.Data ? ReplyMessage.MESSAGE_UPDATE : ReplyMessage.MESSAGE_FAILED;
+
+        return response;
     }
 
-    public Task<BaseResponse<bool>> RemoveCategory(int categoryId)
+    public async Task<BaseResponse<bool>> RemoveCategory(int categoryId)
     {
-        throw new NotImplementedException();
+        var response = new BaseResponse<bool>();
+
+        // 1. Existe?
+        var category = await CategoryById(categoryId);
+
+        if (category.Data is null)
+        {
+            response.IsSuccess = false;
+            response.Message = ReplyMessage.MESSAGE_QUERY_EMPTY;
+            return response;
+        }
+
+        // 2. Eliminar
+        response.Data = await _unitOfWork.Category.RemoveCategory(categoryId);
+
+        // 3. Responder
+        response.IsSuccess = response.Data;
+        response.Message = response.Data ? ReplyMessage.MESSAGE_DELETE : ReplyMessage.MESSAGE_FAILED;
+
+        return response;
     }
 }

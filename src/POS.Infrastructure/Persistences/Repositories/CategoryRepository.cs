@@ -73,7 +73,7 @@ public class CategoryRepository : GenericRepository<Category>, ICategoryReposito
     {
         var category = await _context.Categories
             .AsNoTracking()
-            .FirstOrDefaultAsync(x => x.CategoryId.Equals(categoryId));
+            .FirstOrDefaultAsync(x => x.CategoryId.Equals(categoryId) && x.AuditDeleteUser == null);
 
         return category!;
     }
