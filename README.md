@@ -56,3 +56,7 @@ Requisitos: SDK de .NET 11 y una base de datos SQL Server llamada `POS` con las 
 ## Estado
 
 En desarrollo. Videos 1, 2 y 3 terminados.
+
+### Video 4: Patrón repositorio y unidad de trabajo
+
+Creé una clase para pedir los datos por páginas, con un máximo de 50 registros, y un repositorio genérico que los ordena y pagina. A partir de él hice el repositorio de categorías y una unidad de trabajo que reúne los repositorios y guarda los cambios en una sola operación.
