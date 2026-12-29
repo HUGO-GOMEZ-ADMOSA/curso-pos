@@ -25,7 +25,7 @@ public class CategoryApplication : ICategoryApplication
         _validationRules = validationRules;
     }
 
-        public async Task<BaseResponse<BaseEntityResponse<CategoryResponseDto>>> ListCategories(BaseFiltersRequest filters)
+    public async Task<BaseResponse<BaseEntityResponse<CategoryResponseDto>>> ListCategories(BaseFiltersRequest filters)
     {
         var response = new BaseResponse<BaseEntityResponse<CategoryResponseDto>>();
         var categories = await _unitOfWork.Category.ListCategories(filters);
@@ -45,10 +45,10 @@ public class CategoryApplication : ICategoryApplication
         return response;
     }
 
-        public async Task<BaseResponse<IEnumerable<CategorySelectResponseDto>>> ListSelectCategories()
+    public async Task<BaseResponse<IEnumerable<CategorySelectResponseDto>>> ListSelectCategories()
     {
         var response = new BaseResponse<IEnumerable<CategorySelectResponseDto>>();
-        var categories = await _unitOfWork.Category.ListSelectCategories();
+        var categories = await _unitOfWork.Category.GetAllAsync();
 
         if (categories is not null)
         {
@@ -65,10 +65,10 @@ public class CategoryApplication : ICategoryApplication
         return response;
     }
 
-        public async Task<BaseResponse<CategoryResponseDto>> CategoryById(int categoryId)
+    public async Task<BaseResponse<CategoryResponseDto>> CategoryById(int categoryId)
     {
         var response = new BaseResponse<CategoryResponseDto>();
-        var category = await _unitOfWork.Category.CategoryById(categoryId);
+        var category = await _unitOfWork.Category.GetByIdAsync(categoryId);
 
         if (category is not null)
         {
@@ -85,7 +85,7 @@ public class CategoryApplication : ICategoryApplication
         return response;
     }
 
-        public async Task<BaseResponse<bool>> RegisterCategory(CategoryRequestDto requestDto)
+    public async Task<BaseResponse<bool>> RegisterCategory(CategoryRequestDto requestDto)
     {
         var response = new BaseResponse<bool>();
 
@@ -102,7 +102,7 @@ public class CategoryApplication : ICategoryApplication
 
         // 2. Guardar
         var category = _mapper.Map<Category>(requestDto);
-        response.Data = await _unitOfWork.Category.RegisterCategory(category);
+        response.Data = await _unitOfWork.Category.RegisterAsync(category);
 
         // 3. Responder
         if (response.Data)
@@ -119,7 +119,7 @@ public class CategoryApplication : ICategoryApplication
         return response;
     }
 
-        public async Task<BaseResponse<bool>> EditCategory(int categoryId, CategoryRequestDto requestDto)
+    public async Task<BaseResponse<bool>> EditCategory(int categoryId, CategoryRequestDto requestDto)
     {
         var response = new BaseResponse<bool>();
 
@@ -146,8 +146,8 @@ public class CategoryApplication : ICategoryApplication
 
         // 3. Guardar los cambios
         var category = _mapper.Map<Category>(requestDto);
-        category.CategoryId = categoryId;
-        response.Data = await _unitOfWork.Category.EditCategory(category);
+        category.Id = categoryId;
+        response.Data = await _unitOfWork.Category.EditAsync(category);
 
         // 4. Responder
         response.IsSuccess = response.Data;
@@ -171,7 +171,7 @@ public class CategoryApplication : ICategoryApplication
         }
 
         // 2. Eliminar
-        response.Data = await _unitOfWork.Category.RemoveCategory(categoryId);
+        response.Data = await _unitOfWork.Category.RemoveAsync(categoryId);
 
         // 3. Responder
         response.IsSuccess = response.Data;

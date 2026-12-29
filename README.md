@@ -37,26 +37,6 @@ Instalé los paquetes de cada capa y configuré las referencias entre los proyec
 
 Separé la configuración de cada entidad en su propio archivo y conecté la API con SQL Server. La cadena de conexión se guarda con User Secrets, por lo que no hay contraseñas en el repositorio.
 
-## Cómo ejecutarlo
-
-Requisitos: SDK de .NET 11 y una base de datos SQL Server llamada `POS` con las tablas del curso. El script de la base de datos no está incluido.
-
-1. Guardar la cadena de conexión:
-
-   ```
-   dotnet user-secrets set "ConnectionStrings:POSConnection" "<cadena de conexión>" --project src/POS.Api
-   ```
-
-2. Iniciar la API:
-
-   ```
-   dotnet run --project src/POS.Api
-   ```
-
-## Estado
-
-En desarrollo. Videos 1, 2 y 3 terminados.
-
 ### Video 4: Patrón repositorio y unidad de trabajo
 
 Creé una clase para pedir los datos por páginas, con un máximo de 50 registros, y un repositorio genérico que los ordena y pagina. A partir de él hice el repositorio de categorías y una unidad de trabajo que reúne los repositorios y guarda los cambios en una sola operación.
@@ -68,7 +48,6 @@ Registré la unidad de trabajo en la inyección de dependencias y creé las clas
 ### Video 6: Operaciones del repositorio de categorías
 
 Programé las seis operaciones de categorías: registrar, buscar por identificador, listar para selección, editar, eliminar y listar con filtros, orden y paginación. La eliminación es lógica: el registro se marca con usuario y fecha, y se conserva en la base de datos. Comprobé el registro, el listado, la búsqueda por nombre y la eliminación contra SQL Server.
-
 
 ### Video 7: DTOs y validación
 
@@ -96,8 +75,6 @@ Mejoras respecto al curso:
 
 Comprobé en Swagger el registro, la validación, los listados, la consulta y la edición, además del aviso al intentar eliminar una categoría que ya no existe.
 
-
-
 ### Video 10: Pruebas de la API con Postman
 
 Creé una colección en Postman y probé las seis operaciones de categorías con datos reales.
@@ -110,36 +87,34 @@ Qué comprobé:
 
 Mejora respecto al curso: la API fallaba al pedir la página 0 y permitía superar el límite de registros por página. Ahora corrige esos valores automáticamente.
 
+### Videos 11 y 12: Repositorio genérico
 
+En estos videos reorganicé el código para no repetir las mismas operaciones en cada tabla.
 
+- Creé la clase `BaseEntity`, que reúne los datos comunes: el identificador, la auditoría y el estado.
+- Hice que `Category` heredara de `BaseEntity` y configuré Entity Framework para que `Id` corresponda a la columna `CategoryId`, sin modificar la base de datos.
+- Completé el repositorio genérico con las operaciones de listar, buscar, registrar, editar y eliminar de forma lógica.
+- Reduje el repositorio de categorías a su única operación particular: el listado con filtros.
+- Comprobé en Postman, el navegador y SQL Server que todas las funciones siguen trabajando correctamente.
 
+Con esta estructura, las próximas tablas podrán reutilizar las operaciones básicas sin volver a escribirlas.
 
+## Cómo ejecutarlo
 
+Requisitos: SDK de .NET 11 y una base de datos SQL Server llamada `POS` con las tablas del curso. El script de la base de datos no está incluido.
 
+1. Guardar la cadena de conexión:
 
+   ```
+   dotnet user-secrets set "ConnectionStrings:POSConnection" "<cadena de conexión>" --project src/POS.Api
+   ```
 
+2. Iniciar la API:
 
+   ```
+   dotnet run --project src/POS.Api
+   ```
 
+## Estado
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+En desarrollo. Videos 1 al 12 terminados.

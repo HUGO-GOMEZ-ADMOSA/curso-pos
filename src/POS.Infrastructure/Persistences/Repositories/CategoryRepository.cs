@@ -4,28 +4,23 @@ using POS.Infrastructure.Commons.Bases.Request;
 using POS.Infrastructure.Commons.Bases.Response;
 using POS.Infrastructure.Persistences.Contexts;
 using POS.Infrastructure.Persistences.Interfaces;
-using POS.Utilities.Static;
 
 namespace POS.Infrastructure.Persistences.Repositories;
 
 public class CategoryRepository : GenericRepository<Category>, ICategoryRepository
 {
-    private readonly POSContext _context;
-
-    public CategoryRepository(POSContext context)
+    public CategoryRepository(POSContext context) : base(context)
     {
-        _context = context;
     }
 
-        public async Task<BaseEntityResponse<Category>> ListCategories(BaseFiltersRequest filters)
+    public async Task<BaseEntityResponse<Category>> ListCategories(BaseFiltersRequest filters)
     {
         var response = new BaseEntityResponse<Category>();
 
-        var categories = _context.Categories
-            .Where(x => x.AuditDeleteUser == null && x.AuditDeleteDate == null)
+        var categories = GetEntityQuery(x => x.AuditDeleteUser == null && x.AuditDeleteDate == null)
             .AsNoTracking();
 
-                if (filters.NumFilter is not null && !string.IsNullOrEmpty(filters.TextFilter))
+        if (filters.NumFilter is not null && !string.IsNullOrEmpty(filters.TextFilter))
         {
             switch (filters.NumFilter)
             {
@@ -51,71 +46,14 @@ public class CategoryRepository : GenericRepository<Category>, ICategoryReposito
             categories = categories.Where(x => x.AuditCreateDate >= startDate && x.AuditCreateDate < endDate);
         }
 
-        if (filters.Sort is null) filters.Sort = "CategoryId";
+        if (filters.Sort is null || filters.Sort.Equals("CategoryId", StringComparison.OrdinalIgnoreCase))
+        {
+            filters.Sort = "Id";
+        }
 
         response.TotalRecords = await categories.CountAsync();
         response.Items = await Ordering(filters, categories, filters.Download != true).ToListAsync();
 
         return response;
-    }
-
-       public async Task<IEnumerable<Category>> ListSelectCategories()
-    {
-        var categories = await _context.Categories
-            .Where(x => x.State.Equals((int)StateTypes.Active) && x.AuditDeleteUser == null && x.AuditDeleteDate == null)
-            .AsNoTracking()
-            .ToListAsync();
-
-        return categories;
-    }
-
-        public async Task<Category> CategoryById(int categoryId)
-    {
-        var category = await _context.Categories
-            .AsNoTracking()
-            .FirstOrDefaultAsync(x => x.CategoryId.Equals(categoryId) && x.AuditDeleteUser == null);
-
-        return category!;
-    }
-
-        public async Task<bool> RegisterCategory(Category category)
-    {
-        category.AuditCreateUser = 1;
-        category.AuditCreateDate = DateTime.Now;
-
-        await _context.AddAsync(category);
-
-        var recordsAffected = await _context.SaveChangesAsync();
-        return recordsAffected > 0;
-    }
-
-        public async Task<bool> EditCategory(Category category)
-    {
-        category.AuditUpdateUser = 1;
-        category.AuditUpdateDate = DateTime.Now;
-
-        _context.Update(category);
-        _context.Entry(category).Property(x => x.AuditCreateUser).IsModified = false;
-        _context.Entry(category).Property(x => x.AuditCreateDate).IsModified = false;
-
-        var recordsAffected = await _context.SaveChangesAsync();
-        return recordsAffected > 0;
-    }
-
-        public async Task<bool> RemoveCategory(int categoryId)
-    {
-        var category = await _context.Categories
-            .AsNoTracking()
-            .SingleOrDefaultAsync(x => x.CategoryId.Equals(categoryId));
-
-        if (category is null) return false;
-
-        category.AuditDeleteUser = 1;
-        category.AuditDeleteDate = DateTime.Now;
-
-        _context.Update(category);
-
-        var recordsAffected = await _context.SaveChangesAsync();
-        return recordsAffected > 0;
     }
 }
