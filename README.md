@@ -118,3 +118,19 @@ Requisitos: SDK de .NET 11 y una base de datos SQL Server llamada `POS` con las 
 ## Estado
 
 En desarrollo. Videos 1 al 12 terminados.
+
+### Video 13: Pruebas de integración
+
+Agregué las primeras pruebas automáticas del proyecto con MSTest. Encienden la API en memoria y comprueban el registro de categorías sin usar Postman.
+
+Qué comprueban:
+
+- Al registrar una categoría sin nombre, el sistema devuelve el mensaje de validación.
+- Al registrar una categoría correcta, el sistema confirma que se guardó.
+
+Mejoras respecto al curso:
+
+- Las pruebas usan la conexión guardada en User Secrets, sin copiarla en otro archivo.
+- La prueba de registro elimina la categoría que crea, para no dejar datos de prueba en la base.
+
+Se ejecutan con `dotnet test` y necesitan que la base de datos esté encendida.
