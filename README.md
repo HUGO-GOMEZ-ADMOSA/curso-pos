@@ -98,7 +98,17 @@ Comprobé en Swagger el registro, la validación, los listados, la consulta y la
 
 
 
+### Video 10: Pruebas de la API con Postman
 
+Creé una colección en Postman y probé las seis operaciones de categorías con datos reales.
+
+Qué comprobé:
+
+- Paginación y orden, ascendente y descendente.
+- Filtros por nombre, descripción, estado y rango de fechas, solos y combinados.
+- El ciclo completo de una categoría: registro, edición y eliminación lógica, con sus fechas de auditoría en SQL Server.
+
+Mejora respecto al curso: la API fallaba al pedir la página 0 y permitía superar el límite de registros por página. Ahora corrige esos valores automáticamente.
 
 
 
