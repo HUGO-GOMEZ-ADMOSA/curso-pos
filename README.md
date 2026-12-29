@@ -134,3 +134,18 @@ Mejoras respecto al curso:
 - La prueba de registro elimina la categoría que crea, para no dejar datos de prueba en la base.
 
 Se ejecutan con `dotnet test` y necesitan que la base de datos esté encendida.
+
+### Video 14: CORS e inicio de la página web
+
+Empecé la parte visual del sistema y la preparé para conectarse con la API.
+
+- Configuré CORS en la API para permitir únicamente a la página web local.
+- Creé la página con Angular 22, con menú lateral, barra superior, pie de página y la pantalla de Estadísticas.
+- Agregué una prueba que comprueba que el menú muestre la opción de Estadísticas.
+
+Diferencia respecto al curso: el instructor parte de una plantilla ya hecha. Yo construí la página desde cero, con una versión actual de Angular.
+
+Para encenderla, desde la carpeta `pos-web`:
+
+1. Instalar las dependencias con `npm install`.
+2. Iniciar la página con `ng serve` y abrir `http://localhost:4200`.
