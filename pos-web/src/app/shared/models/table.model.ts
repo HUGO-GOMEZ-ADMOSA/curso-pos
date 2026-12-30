@@ -38,3 +38,7 @@ export interface SearchQuery {
   filter: number;
   text: string;
 }
+export interface DateRange {
+  start: string;
+  end: string;
+}

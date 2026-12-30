@@ -1,6 +1,11 @@
 <header class="encabezado">
   <h1>Gestión de categorías</h1>
-  <app-search-box [options]="searchOptions" (searchChange)="searchBy($event)" />
+  <div class="herramientas">
+    <app-search-box [options]="searchOptions" (searchChange)="searchBy($event)" />
+    <button mat-stroked-button type="button" [class.activo]="dates().start !== ''" (click)="openDates()">
+      {{ datesLabel() }}
+    </button>
+  </div>
 </header>
 
 <div class="listado">

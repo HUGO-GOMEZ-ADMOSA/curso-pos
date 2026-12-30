@@ -1,10 +1,13 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { Category } from '../../responses/category.response';
 import { CategoryService } from '../../services/category.service';
+import { DateFilter } from '../../shared/components/date-filter/date-filter';
 import { ListMenu } from '../../shared/components/list-menu/list-menu';
 import { ListTable } from '../../shared/components/list-table/list-table';
 import { SearchBox } from '../../shared/components/search-box/search-box';
-import { RowAction, SearchQuery, TableQuery } from '../../shared/models/table.model';
+import { DateRange, RowAction, SearchQuery, TableQuery } from '../../shared/models/table.model';
 import { AlertService } from '../../shared/services/alert.service';
 import {
   categoryActions,
@@ -16,13 +19,14 @@ import {
 
 @Component({
   selector: 'app-category-list',
-  imports: [ListMenu, ListTable, SearchBox],
+  imports: [ListMenu, ListTable, MatButtonModule, SearchBox],
   templateUrl: './category-list.html',
   styleUrl: './category-list.scss',
 })
 export class CategoryList implements OnInit {
   private readonly categoryService = inject(CategoryService);
   private readonly alert = inject(AlertService);
+  private readonly dialog = inject(MatDialog);
 
   protected readonly columns = categoryColumns;
   protected readonly actions = categoryActions;
@@ -34,6 +38,12 @@ export class CategoryList implements OnInit {
   protected readonly query = signal<TableQuery>(initialQuery);
   protected readonly stateFilter = signal<number | null>(null);
   protected readonly search = signal<SearchQuery>({ filter: 1, text: '' });
+  protected readonly dates = signal<DateRange>({ start: '', end: '' });
+
+  protected readonly datesLabel = computed(() => {
+    const { start, end } = this.dates();
+    return start ? `${this.format(start)} - ${this.format(end)}` : 'Fechas';
+  });
 
   ngOnInit(): void {
     this.load(initialQuery);
@@ -52,6 +62,8 @@ export class CategoryList implements OnInit {
         stateFilter: this.stateFilter() ?? undefined,
         numFilter: text ? filter : undefined,
         textFilter: text || undefined,
+        startDate: this.dates().start || undefined,
+        endDate: this.dates().end || undefined,
       })
       .subscribe({
         next: (response) => {
@@ -81,6 +93,18 @@ export class CategoryList implements OnInit {
     this.load({ ...this.query(), page: 0 });
   }
 
+  protected openDates(): void {
+    this.dialog
+      .open<DateFilter, DateRange, DateRange>(DateFilter, { width: '460px', data: this.dates() })
+      .afterClosed()
+      .subscribe((range) => {
+        if (!range) return;
+
+        this.dates.set(range);
+        this.load({ ...this.query(), page: 0 });
+      });
+  }
+
   protected rowClick(event: RowAction<Category>): void {
     switch (event.action) {
       case 'edit':
@@ -90,5 +114,9 @@ export class CategoryList implements OnInit {
         this.alert.warn('Eliminar', `Pronto podrás eliminar "${event.row.name}".`);
         break;
     }
+  }
+
+  private format(date: string): string {
+    return date.split('-').reverse().join('/');
   }
 }

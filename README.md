@@ -211,3 +211,12 @@ Agregué un buscador para encontrar categorías por nombre o por descripción.
 - Comprobé que la búsqueda funciona junto con el filtro por estado.
 
 Mejora respecto al curso: la búsqueda encuentra los resultados aunque se escriban sin tildes.
+
+### Video 19: Filtro por rango de fechas
+
+Agregué un filtro para ver las categorías creadas entre dos fechas.
+
+- Creé una ventana emergente reutilizable para elegir la fecha inicial y la final.
+- La ventana revisa que estén las dos fechas y que no estén invertidas.
+- El botón muestra el rango elegido, y el filtro se puede quitar desde la misma ventana.
+- Comprobé que el último día del rango se incluye completo.

@@ -20,3 +20,14 @@
     margin: 0 0 16px;
   }
 }
+
+
+.herramientas {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  .activo {
+    background: #dbe4ec;
+  }
+}
