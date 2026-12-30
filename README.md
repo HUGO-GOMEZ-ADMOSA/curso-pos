@@ -235,3 +235,19 @@ Agregué un botón **Agregar** en la pantalla de categorías, que abre una venta
 - El nombre no admite solo espacios en blanco y tiene un máximo de 100 caracteres.
 - El botón Guardar se bloquea mientras se espera la respuesta, para evitar registros duplicados por varios clics.
 - Se muestra un mensaje claro cuando no hay conexión con la API o la base de datos.
+
+## Video 21: Edición y eliminación de categorías
+
+### Qué hice
+Conecté los botones **Editar** y **Eliminar** de la tabla de categorías. Para editar, reutilicé la ventana del registro, que ahora consulta la categoría en la API y muestra sus datos. Para eliminar, la página solicita una confirmación antes de realizar la acción. Con esto, la pantalla permite consultar, registrar, editar y eliminar categorías.
+
+### Qué aprendí
+- A reutilizar un mismo formulario para registrar y editar, según los datos que recibe la ventana.
+- A enviar peticiones GET y PUT desde Angular hacia la API.
+- A esperar la respuesta del usuario con async y await antes de continuar.
+- Que en un borrado lógico el registro no se elimina de la base de datos, sino que se guarda la fecha de su eliminación.
+
+### Qué mejoré respecto al curso
+- El mensaje de confirmación ya no indica que el borrado es permanente, porque el registro se conserva en la base de datos.
+- La confirmación quedó en un servicio compartido, para reutilizarla en otras pantallas.
+- Al eliminar el único registro de la última página, la tabla regresa a la página anterior.

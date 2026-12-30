@@ -107,23 +107,66 @@ export class CategoryList implements OnInit {
   }
 
   protected openRegister(): void {
-    this.dialog
-      .open<CategoryManage, void, boolean>(CategoryManage, { width: '440px', disableClose: true })
-      .afterClosed()
-      .subscribe((saved) => {
-        if (saved) this.load({ ...this.query(), page: 0 });
-      });
+    this.openManage(null, 0);
   }
 
   protected rowClick(event: RowAction<Category>): void {
     switch (event.action) {
       case 'edit':
-        this.alert.warn('Editar', `Pronto podrás editar "${event.row.name}".`);
+        this.openManage(event.row.categoryId, this.query().page);
         break;
       case 'remove':
-        this.alert.warn('Eliminar', `Pronto podrás eliminar "${event.row.name}".`);
+        this.remove(event.row);
         break;
     }
+  }
+
+  private openManage(categoryId: number | null, page: number): void {
+    this.dialog
+      .open<CategoryManage, number | null, boolean>(CategoryManage, {
+        width: '440px',
+        disableClose: true,
+        data: categoryId,
+      })
+      .afterClosed()
+      .subscribe((saved) => {
+        if (saved) this.load({ ...this.query(), page });
+      });
+  }
+
+  private async remove(category: Category): Promise<void> {
+    const confirmed = await this.alert.confirm(
+      `¿Eliminar "${category.name}"?`,
+      'La categoría dejará de aparecer en la lista.',
+      'Sí, eliminar',
+    );
+
+    if (!confirmed) return;
+
+    this.categoryService.remove(category.categoryId).subscribe({
+      next: (response) => {
+        if (response.isSuccess) {
+          this.alert.success('Excelente', response.message);
+        } else {
+          this.alert.warn('Atención', response.message);
+        }
+
+        this.reloadAfterRemove();
+      },
+      error: () => {
+        this.alert.error(
+          'Sin conexión',
+          'No se pudo eliminar la categoría. Revisa que la API y la base de datos estén encendidas.',
+        );
+      },
+    });
+  }
+
+  private reloadAfterRemove(): void {
+    const { page } = this.query();
+    const wasLastRow = this.categories().length === 1;
+
+    this.load({ ...this.query(), page: wasLastRow && page > 0 ? page - 1 : page });
   }
 
   private format(date: string): string {

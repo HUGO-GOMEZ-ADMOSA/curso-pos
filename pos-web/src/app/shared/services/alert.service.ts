@@ -15,6 +15,23 @@ export class AlertService {
     this.show('error', title, message);
   }
 
+  async confirm(title: string, message: string, confirmText: string): Promise<boolean> {
+    const result = await Swal.fire({
+      icon: 'warning',
+      title,
+      text: message,
+      showCancelButton: true,
+      focusCancel: true,
+      confirmButtonText: confirmText,
+      confirmButtonColor: '#b3261e',
+      cancelButtonText: 'Cancelar',
+      cancelButtonColor: '#5f6b76',
+      width: 430,
+    });
+
+    return result.isConfirmed;
+  }
+
   private show(icon: SweetAlertIcon, title: string, message: string): void {
     Swal.fire({
       icon,
