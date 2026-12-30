@@ -171,3 +171,12 @@ La pantalla de Categorías ahora pide los datos por páginas y permite ordenarlo
 - Agregué los botones Editar y Eliminar. Por ahora muestran un aviso; su función queda pendiente.
 
 Diferencia respecto al curso: el instructor usa la tabla de una plantilla. Yo construí la mía, para usarla también en los próximos módulos.
+
+### Video 17: Filtro por estado
+
+Agregué un filtro para ver todas las categorías, solo las activas o solo las inactivas.
+
+- Creé un menú de filtros reutilizable para otras pantallas.
+- Conecté el filtro con la API, que ya aceptaba el estado como parámetro.
+- Al cambiar de filtro, la tabla regresa a la primera página para no mostrar una página vacía.
+- Comprobé que el filtro funciona junto con el orden y la paginación.

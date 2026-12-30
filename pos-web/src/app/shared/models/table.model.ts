@@ -21,3 +21,9 @@ export interface TableQuery {
   sort: string;
   order: 'asc' | 'desc';
 }
+
+export interface MenuItem {
+  label: string;
+  value: number | null;
+  color: string;
+}

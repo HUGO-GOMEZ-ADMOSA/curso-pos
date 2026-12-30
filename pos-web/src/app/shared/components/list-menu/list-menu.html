@@ -1,0 +1,13 @@
+<div class="filtros" role="group" aria-label="Filtrar por estado">
+  @for (item of items(); track item.label) {
+    <button
+      type="button"
+      [class.elegido]="item.value === selected()"
+      [attr.aria-pressed]="item.value === selected()"
+      (click)="filterChange.emit(item.value)"
+    >
+      <span class="punto" [style.background]="item.color"></span>
+      {{ item.label }}
+    </button>
+  }
+</div>

@@ -1,11 +1,16 @@
 <h1>Gestión de categorías</h1>
 
-<app-list-table
-  [columns]="columns"
-  [actions]="actions"
-  [rows]="categories()"
-  [total]="total()"
-  [query]="query()"
-  (queryChange)="load($event)"
-  (rowClick)="rowClick($event)"
-/>
+<div class="listado">
+  <app-list-menu [items]="menu" [selected]="stateFilter()" (filterChange)="filterByState($event)" />
+
+  <app-list-table
+    class="tabla"
+    [columns]="columns"
+    [actions]="actions"
+    [rows]="categories()"
+    [total]="total()"
+    [query]="query()"
+    (queryChange)="load($event)"
+    (rowClick)="rowClick($event)"
+  />
+</div>

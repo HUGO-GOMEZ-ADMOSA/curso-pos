@@ -1,14 +1,15 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Category } from '../../responses/category.response';
 import { CategoryService } from '../../services/category.service';
+import { ListMenu } from '../../shared/components/list-menu/list-menu';
 import { ListTable } from '../../shared/components/list-table/list-table';
 import { RowAction, TableQuery } from '../../shared/models/table.model';
 import { AlertService } from '../../shared/services/alert.service';
-import { categoryActions, categoryColumns, initialQuery } from './category-list.config';
+import { categoryActions, categoryColumns, categoryMenu, initialQuery } from './category-list.config';
 
 @Component({
   selector: 'app-category-list',
-  imports: [ListTable],
+  imports: [ListMenu, ListTable],
   templateUrl: './category-list.html',
   styleUrl: './category-list.scss',
 })
@@ -18,10 +19,12 @@ export class CategoryList implements OnInit {
 
   protected readonly columns = categoryColumns;
   protected readonly actions = categoryActions;
+  protected readonly menu = categoryMenu;
 
   protected readonly categories = signal<Category[]>([]);
   protected readonly total = signal(0);
   protected readonly query = signal<TableQuery>(initialQuery);
+  protected readonly stateFilter = signal<number | null>(null);
 
   ngOnInit(): void {
     this.load(initialQuery);
@@ -36,6 +39,7 @@ export class CategoryList implements OnInit {
         numRecordsPage: query.size,
         order: query.order,
         sort: query.sort,
+        stateFilter: this.stateFilter() ?? undefined,
       })
       .subscribe({
         next: (response) => {
@@ -53,6 +57,11 @@ export class CategoryList implements OnInit {
           );
         },
       });
+  }
+
+  protected filterByState(state: number | null): void {
+    this.stateFilter.set(state);
+    this.load({ ...this.query(), page: 0 });
   }
 
   protected rowClick(event: RowAction<Category>): void {
