@@ -9,6 +9,7 @@ import { ListTable } from '../../shared/components/list-table/list-table';
 import { SearchBox } from '../../shared/components/search-box/search-box';
 import { DateRange, RowAction, SearchQuery, TableQuery } from '../../shared/models/table.model';
 import { AlertService } from '../../shared/services/alert.service';
+import { CategoryManage } from '../category-manage/category-manage';
 import {
   categoryActions,
   categoryColumns,
@@ -102,6 +103,15 @@ export class CategoryList implements OnInit {
 
         this.dates.set(range);
         this.load({ ...this.query(), page: 0 });
+      });
+  }
+
+  protected openRegister(): void {
+    this.dialog
+      .open<CategoryManage, void, boolean>(CategoryManage, { width: '440px', disableClose: true })
+      .afterClosed()
+      .subscribe((saved) => {
+        if (saved) this.load({ ...this.query(), page: 0 });
       });
   }
 

@@ -220,3 +220,18 @@ Agregué un filtro para ver las categorías creadas entre dos fechas.
 - La ventana revisa que estén las dos fechas y que no estén invertidas.
 - El botón muestra el rango elegido, y el filtro se puede quitar desde la misma ventana.
 - Comprobé que el último día del rango se incluye completo.
+
+## Video 20: Registro de categorías desde la página
+
+### Qué hice
+Agregué un botón **Agregar** en la pantalla de categorías, que abre una ventana con un formulario para ingresar el nombre, la descripción y el estado. Al guardar, la página envía los datos a la API, la categoría se registra en la base de datos y la tabla se actualiza automáticamente.
+
+### Qué aprendí
+- A crear formularios reactivos en Angular y a validar los datos antes de enviarlos.
+- A abrir una ventana con MatDialog y a recibir su respuesta al cerrarse.
+- A enviar información desde la página hacia la API mediante una petición POST.
+
+### Qué mejoré respecto al curso
+- El nombre no admite solo espacios en blanco y tiene un máximo de 100 caracteres.
+- El botón Guardar se bloquea mientras se espera la respuesta, para evitar registros duplicados por varios clics.
+- Se muestra un mensaje claro cuando no hay conexión con la API o la base de datos.

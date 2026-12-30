@@ -9,3 +9,9 @@ export interface ListCategoryRequest {
   startDate?: string;
   endDate?: string;
 }
+
+export interface CategoryRequest {
+  name: string;
+  description: string;
+  state: number;
+}

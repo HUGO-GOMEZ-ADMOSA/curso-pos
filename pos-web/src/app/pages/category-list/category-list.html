@@ -9,7 +9,10 @@
 </header>
 
 <div class="listado">
-  <app-list-menu [items]="menu" [selected]="stateFilter()" (filterChange)="filterByState($event)" />
+  <aside class="lateral">
+    <button mat-flat-button type="button" (click)="openRegister()">Agregar</button>
+    <app-list-menu [items]="menu" [selected]="stateFilter()" (filterChange)="filterByState($event)" />
+  </aside>
 
   <app-list-table
     class="tabla"

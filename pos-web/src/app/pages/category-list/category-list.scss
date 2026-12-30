@@ -21,7 +21,6 @@
   }
 }
 
-
 .herramientas {
   display: flex;
   align-items: flex-start;
@@ -30,4 +29,10 @@
   .activo {
     background: #dbe4ec;
   }
+}
+
+.lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
