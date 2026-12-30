@@ -1,4 +1,7 @@
-<h1>Gestión de categorías</h1>
+<header class="encabezado">
+  <h1>Gestión de categorías</h1>
+  <app-search-box [options]="searchOptions" (searchChange)="searchBy($event)" />
+</header>
 
 <div class="listado">
   <app-list-menu [items]="menu" [selected]="stateFilter()" (filterChange)="filterByState($event)" />

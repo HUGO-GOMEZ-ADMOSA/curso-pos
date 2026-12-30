@@ -1,0 +1,23 @@
+<form class="buscador" role="search" (submit)="submit($event)">
+  <select #campo aria-label="Buscar por" (change)="index.set(campo.selectedIndex)">
+    @for (item of options(); track item.value) {
+      <option>{{ item.label }}</option>
+    }
+  </select>
+
+  <input
+    #caja
+    type="text"
+    maxlength="50"
+    aria-label="Texto a buscar"
+    aria-describedby="error-busqueda"
+    [placeholder]="'Buscar por ' + option().label.toLowerCase()"
+    [value]="text()"
+    (input)="text.set(caja.value)"
+  />
+
+  <button mat-flat-button type="submit">Buscar</button>
+  <button mat-button type="button" (click)="clear()">Limpiar</button>
+</form>
+
+<p id="error-busqueda" class="error" aria-live="polite">{{ error() }}</p>

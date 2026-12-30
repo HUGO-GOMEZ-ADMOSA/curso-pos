@@ -27,3 +27,14 @@ export interface MenuItem {
   value: number | null;
   color: string;
 }
+export interface SearchOption {
+  label: string;
+  value: number;
+  pattern: RegExp;
+  message: string;
+}
+
+export interface SearchQuery {
+  filter: number;
+  text: string;
+}

@@ -1,3 +1,23 @@
+1. BASE DE DATOS  (abrir antes Docker Desktop)
+docker start pos-db
+
+2. BACKEND  (terminal 1)
+cd C:\Projects\POS
+dotnet run --project src/POS.Api
+
+3. FRONTEND  (terminal 2)
+cd C:\Projects\POS\pos-web
+ng.cmd serve -o
+
+DIRECCIONES
+Backend:   http://localhost:5209/swagger
+Frontend:  http://localhost:4200
+
+APAGAR
+Ctrl + C en cada terminal
+docker stop pos-db
+
+
 # Sistema de Punto de Venta (POS)
 
 Proyecto de aprendizaje en el que desarrollo la API de un sistema de punto de venta: productos, clientes, proveedores, compras y ventas.
@@ -180,3 +200,14 @@ Agregué un filtro para ver todas las categorías, solo las activas o solo las i
 - Conecté el filtro con la API, que ya aceptaba el estado como parámetro.
 - Al cambiar de filtro, la tabla regresa a la primera página para no mostrar una página vacía.
 - Comprobé que el filtro funciona junto con el orden y la paginación.
+
+
+### Video 18: Búsqueda de categorías
+
+Agregué un buscador para encontrar categorías por nombre o por descripción.
+
+- Creé una caja de búsqueda reutilizable, que revisa el texto antes de enviarlo.
+- Conecté la búsqueda con los filtros que la API ya tenía.
+- Comprobé que la búsqueda funciona junto con el filtro por estado.
+
+Mejora respecto al curso: la búsqueda encuentra los resultados aunque se escriban sin tildes.

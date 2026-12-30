@@ -24,11 +24,11 @@ public class CategoryRepository : GenericRepository<Category>, ICategoryReposito
         {
             switch (filters.NumFilter)
             {
-                case 1:
-                    categories = categories.Where(x => x.Name!.Contains(filters.TextFilter));
+                 case 1:
+                    categories = categories.Where(x => EF.Functions.Collate(x.Name!, "Modern_Spanish_CI_AI").Contains(filters.TextFilter));
                     break;
                 case 2:
-                    categories = categories.Where(x => x.Description!.Contains(filters.TextFilter));
+                    categories = categories.Where(x => EF.Functions.Collate(x.Description!, "Modern_Spanish_CI_AI").Contains(filters.TextFilter));
                     break;
             }
         }
