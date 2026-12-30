@@ -149,3 +149,14 @@ Para encenderla, desde la carpeta `pos-web`:
 
 1. Instalar las dependencias con `npm install`.
 2. Iniciar la página con `ng serve` y abrir `http://localhost:4200`.
+
+### Video 15: Conexión de la página con la API
+
+Conecté la página web con la API. La pantalla de Categorías muestra los datos reales de SQL Server.
+
+- Creé un servicio que pide las categorías a la API.
+- Creé un servicio de avisos con SweetAlert2 para mostrar mensajes de éxito, advertencia y error.
+- Definí la forma de los datos que se envían y se reciben.
+- Agregué la pantalla de Categorías al menú, con nombre, descripción, fecha y estado.
+
+Diferencia respecto al curso: en el video la pantalla queda vacía. Yo agregué la tabla para comprobar la conexión de principio a fin.

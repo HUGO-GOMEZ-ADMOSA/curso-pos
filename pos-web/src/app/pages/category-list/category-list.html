@@ -1,0 +1,25 @@
+<h1>Categorías</h1>
+<p>Total: {{ total() }}</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Fecha de creación</th>
+      <th>Estado</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (category of categories(); track category.categoryId) {
+      <tr>
+        <td>{{ category.name }}</td>
+        <td>{{ category.description }}</td>
+        <td>{{ category.auditCreateDate | date: 'dd/MM/yyyy' }}</td>
+        <td>
+          <span class="estado" [class.activo]="category.state === 1">{{ category.stateCategory }}</span>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
