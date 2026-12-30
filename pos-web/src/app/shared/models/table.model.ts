@@ -1,0 +1,23 @@
+export interface TableColumn<T> {
+  label: string;
+  property: keyof T & string;
+  type: 'text' | 'date' | 'badge';
+  sort: string;
+}
+
+export interface TableAction {
+  label: string;
+  action: string;
+}
+
+export interface RowAction<T> {
+  action: string;
+  row: T;
+}
+
+export interface TableQuery {
+  page: number;
+  size: number;
+  sort: string;
+  order: 'asc' | 'desc';
+}

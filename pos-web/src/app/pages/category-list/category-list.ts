@@ -1,12 +1,14 @@
-import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Category } from '../../responses/category.response';
 import { CategoryService } from '../../services/category.service';
+import { ListTable } from '../../shared/components/list-table/list-table';
+import { RowAction, TableQuery } from '../../shared/models/table.model';
 import { AlertService } from '../../shared/services/alert.service';
+import { categoryActions, categoryColumns, initialQuery } from './category-list.config';
 
 @Component({
   selector: 'app-category-list',
-  imports: [DatePipe],
+  imports: [ListTable],
   templateUrl: './category-list.html',
   styleUrl: './category-list.scss',
 })
@@ -14,12 +16,27 @@ export class CategoryList implements OnInit {
   private readonly categoryService = inject(CategoryService);
   private readonly alert = inject(AlertService);
 
+  protected readonly columns = categoryColumns;
+  protected readonly actions = categoryActions;
+
   protected readonly categories = signal<Category[]>([]);
   protected readonly total = signal(0);
+  protected readonly query = signal<TableQuery>(initialQuery);
 
   ngOnInit(): void {
+    this.load(initialQuery);
+  }
+
+  protected load(query: TableQuery): void {
+    this.query.set(query);
+
     this.categoryService
-      .getAll({ numPage: 1, numRecordsPage: 50, order: 'asc', sort: 'Name' })
+      .getAll({
+        numPage: query.page + 1,
+        numRecordsPage: query.size,
+        order: query.order,
+        sort: query.sort,
+      })
       .subscribe({
         next: (response) => {
           if (response.isSuccess && response.data) {
@@ -30,8 +47,22 @@ export class CategoryList implements OnInit {
           }
         },
         error: () => {
-                    this.alert.error('Sin conexión', 'No se pudieron cargar las categorías. Revisa que la API y la base de datos estén encendidas.');
+          this.alert.error(
+            'Sin conexión',
+            'No se pudieron cargar las categorías. Revisa que la API y la base de datos estén encendidas.',
+          );
         },
       });
+  }
+
+  protected rowClick(event: RowAction<Category>): void {
+    switch (event.action) {
+      case 'edit':
+        this.alert.warn('Editar', `Pronto podrás editar "${event.row.name}".`);
+        break;
+      case 'remove':
+        this.alert.warn('Eliminar', `Pronto podrás eliminar "${event.row.name}".`);
+        break;
+    }
   }
 }

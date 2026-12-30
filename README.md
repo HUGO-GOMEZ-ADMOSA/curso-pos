@@ -160,3 +160,14 @@ Conecté la página web con la API. La pantalla de Categorías muestra los datos
 - Agregué la pantalla de Categorías al menú, con nombre, descripción, fecha y estado.
 
 Diferencia respecto al curso: en el video la pantalla queda vacía. Yo agregué la tabla para comprobar la conexión de principio a fin.
+
+### Video 16: Listado y paginación de categorías
+
+La pantalla de Categorías ahora pide los datos por páginas y permite ordenarlos.
+
+- Creé una tabla reutilizable con Angular Material, que recibe las columnas, los datos y los botones de cada pantalla.
+- Conecté la paginación y el orden con la API, para traer solo los registros que se muestran.
+- Definí las columnas de Categorías en un archivo de configuración.
+- Agregué los botones Editar y Eliminar. Por ahora muestran un aviso; su función queda pendiente.
+
+Diferencia respecto al curso: el instructor usa la tabla de una plantilla. Yo construí la mía, para usarla también en los próximos módulos.

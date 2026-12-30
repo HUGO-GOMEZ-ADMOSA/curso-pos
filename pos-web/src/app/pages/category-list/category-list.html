@@ -1,25 +1,11 @@
-<h1>Categorías</h1>
-<p>Total: {{ total() }}</p>
+<h1>Gestión de categorías</h1>
 
-<table>
-  <thead>
-    <tr>
-      <th>Nombre</th>
-      <th>Descripción</th>
-      <th>Fecha de creación</th>
-      <th>Estado</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (category of categories(); track category.categoryId) {
-      <tr>
-        <td>{{ category.name }}</td>
-        <td>{{ category.description }}</td>
-        <td>{{ category.auditCreateDate | date: 'dd/MM/yyyy' }}</td>
-        <td>
-          <span class="estado" [class.activo]="category.state === 1">{{ category.stateCategory }}</span>
-        </td>
-      </tr>
-    }
-  </tbody>
-</table>
+<app-list-table
+  [columns]="columns"
+  [actions]="actions"
+  [rows]="categories()"
+  [total]="total()"
+  [query]="query()"
+  (queryChange)="load($event)"
+  (rowClick)="rowClick($event)"
+/>

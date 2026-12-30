@@ -1,0 +1,26 @@
+.tarjeta {
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+}
+
+.vacio {
+  padding: 24px;
+  text-align: center;
+}
+
+.estado {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #e4e7ea;
+  color: #4a5560;
+
+  &.activo {
+    background: #d8f0df;
+    color: #1c6b36;
+  }
+}
