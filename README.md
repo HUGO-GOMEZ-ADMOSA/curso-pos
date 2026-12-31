@@ -251,3 +251,32 @@ Conecté los botones **Editar** y **Eliminar** de la tabla de categorías. Para 
 - El mensaje de confirmación ya no indica que el borrado es permanente, porque el registro se conserva en la base de datos.
 - La confirmación quedó en un servicio compartido, para reutilizarla en otras pantallas.
 - Al eliminar el único registro de la última página, la tabla regresa a la página anterior.
+
+
+## Video 22: Registro de usuarios y autenticación con JWT
+
+### Qué hice
+Agregué a la API el registro de usuarios y la generación de un token JWT. La contraseña se guarda protegida con BCrypt, y el token se entrega únicamente cuando el usuario está activo y sus credenciales son correctas. Para que funcione, se debe configurar la clave `Jwt:Secret` en los User Secrets y permitir valores nulos en la columna `AuditDeleteDate` de la tabla `Users`.
+
+### Qué aprendí
+- A guardar contraseñas de forma segura, sin que puedan leerse en la base de datos.
+- Qué es un token JWT, qué información contiene y por qué su firma impide que sea modificado.
+
+### Qué mejoré respecto al curso
+- La clave secreta se guarda en los User Secrets y no en el código, porque el repositorio es público.
+- Se validan los datos del usuario y se rechazan los nombres repetidos y los usuarios inactivos.
+- Un inicio de sesión incorrecto siempre devuelve un mensaje, sin revelar cuál de los datos es el equivocado.
+
+## Video 23: Protección de la API con Authorize
+
+### Qué hice
+Configuré la API para que exija un token JWT válido en todas las operaciones de categorías. Sin token, o con uno vencido o alterado, la API responde 401. También agregué a Swagger el botón Authorize para realizar pruebas con el token. La página web volverá a mostrar las categorías cuando tenga su inicio de sesión.
+
+### Qué aprendí
+- A validar el emisor, el destinatario, la vigencia y la firma de un token.
+- La diferencia entre autenticación, que identifica al usuario, y autorización, que decide si puede acceder.
+- A enviar el token desde Postman y Swagger con el esquema Bearer.
+
+### Qué mejoré respecto al curso
+- Swagger muestra el candado únicamente en las operaciones que exigen el token.
+- Usé el generador de documentación incluido en .NET 11.
