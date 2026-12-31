@@ -16,6 +16,7 @@ public static class InjectionExtensions
         services.AddValidatorsFromAssembly(assembly);
         services.AddAutoMapper(cfg => { }, assembly);
         services.AddScoped<ICategoryApplication, CategoryApplication>();
+        services.AddScoped<IUserApplication, UserApplication>();
 
         return services;
     }
